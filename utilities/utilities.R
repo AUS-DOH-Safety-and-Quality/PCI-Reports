@@ -265,7 +265,7 @@ prepare_pci_data <- function(pci_data) {
   #Proportion of patients without a clear and documented contraindication for aspirin and/or a P2Y12 inhibitor, discharged on DAPT
   pci_data <- pci_data |>
     dplyr::mutate(NCR11_den = dplyr::if_else(dis %in% c(1,2,3,4,5) &
-                                               (dasp %in% c(0, 1) | doap %in% c(0, 1)),
+                                               (dasp %in% c(0, 1) | doap %in% c(0, 1)) & dasp != 2 & doap != 2,
                                              1, 0, missing = 0), # excludes any missing data, revisit to see if this is appropriate
                   NCR11_num = dplyr::if_else(NCR11_den == 1 &
                                              (dasp == 1 & doap == 1), 1, 0, missing = 0))

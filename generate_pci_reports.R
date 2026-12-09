@@ -105,7 +105,7 @@ for (i in 1:nrow(unique_wa_pci_operators)) {
 }
 
 # 3. Generate PCI Hospital Posters ----------------------------------------------------
-input_period_start <- "2026-04-01"
-input_period_end <- "2026-06-30"
+input_period_start <- "2026-07-01"
+input_period_end <- "2026-09-30"
 
 source("pci_poster/poster_generator.R")
